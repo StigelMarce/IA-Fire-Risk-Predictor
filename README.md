@@ -128,9 +128,7 @@ Ejecuta las pruebas unitarias de las reglas de etiquetado con:
 pytest tests/
 ```
 
-# 7. Pruebas y resultados
-
-## 7.1. Estrategia de pruebas
+## Estrategia de pruebas
 
 La validación de **Fire Risk Predictor** se organizó en tres niveles:
 
@@ -138,7 +136,7 @@ La validación de **Fire Risk Predictor** se organizó en tres niveles:
 - **Evaluación del modelo predictivo:** partición aleatoria de los datos etiquetados, entrenamiento con un bosque aleatorio y medición de accuracy, precision, recall, F1-score y matriz de confusión.
 - **Pruebas de integración y visualización:** ejecución de la inferencia para Misiones, generación del JSON de resultados y renderizado de un mapa HTML con Folium.
 
-## 7.2. Pruebas del sistema de etiquetado
+## Pruebas del sistema de etiquetado
 
 La función `label_risk` se verificó con seis pruebas unitarias que cubren las cuatro categorías y las restricciones por lluvia:
 
@@ -151,7 +149,7 @@ La función `label_risk` se verificó con seis pruebas unitarias que cubren las 
 
 Las seis pruebas relacionadas con etiquetado y interfaz tuvieron resultado satisfactorio. En total, se ejecutaron **8 pruebas**, con 8 aprobadas y 0 fallidas.
 
-## 7.3. Pruebas del entrenamiento del modelo
+## Pruebas del entrenamiento del modelo
 
 El conjunto histórico utilizado contiene **43.560 filas** de datos horarios correspondientes al período **1 de diciembre de 2021 al 31 de marzo de 2022**, con registros de 15 municipios de Misiones. No se encontraron valores faltantes en las cuatro variables de entrada ni filas duplicadas.
 
@@ -206,7 +204,7 @@ Importancia de variables reportada por el modelo:
 3. Humedad relativa a 2 m: **25,43 %**.
 4. Precipitación: **2,98 %**.
 
-## 7.4. Pruebas del proceso de predicción
+## Pruebas del proceso de predicción
 
 Se ejecutó el flujo completo el **11 de diciembre de 2026 a las 00:26:30**, hora local, con el siguiente comando:
 
@@ -227,7 +225,7 @@ La confianza mínima fue **0,99**, la máxima **1,00** y el promedio **1,00**. E
 
 La ejecución confirmó la recuperación de los municipios desde la caché/API de Georef, la consulta meteorológica de las variables requeridas y la generación conjunta de JSON y mapa. Para todas las filas se encontraron los campos municipales, coordenadas, variables meteorológicas, clase y confianza.
 
-## 7.5. Pruebas de la interfaz gráfica y visualización
+## Pruebas de la interfaz gráfica y visualización
 
 Se verificaron con pruebas automáticas dos aspectos del encuadre de la interfaz:
 
@@ -237,7 +235,7 @@ Se verificaron con pruebas automáticas dos aspectos del encuadre de la interfaz
 
 El mapa generado por Folium contiene la superficie interpolada, el límite provincial y marcadores circulares por municipio. El archivo HTML generado tiene aproximadamente **181 KB**. Cada marcador utiliza un popup con municipio, nivel de riesgo y temperatura, humedad y viento. Como el navegador no fue inspeccionado en una sesión visual interactiva durante esta ejecución, la legibilidad visual definitiva y la interacción manual quedan sujetas a inspección visual del usuario.
 
-## 7.6. Análisis e interpretación de los resultados
+##  Análisis e interpretación de los resultados
 
 - El modelo reproduce con mucha precisión las categorías utilizadas para generar las etiquetas, especialmente las clases Bajo y Medio. La accuracy de aproximadamente **99,92 %** mide ajuste a esas reglas, no desempeño ante incendios observados.
 - Temperatura y viento fueron las variables con mayor importancia, seguidas por humedad relativa. La precipitación tuvo poca importancia en el modelo existente; esto no impide que las reglas de etiquetado la utilicen como restricción explícita antes del entrenamiento.
@@ -245,7 +243,7 @@ El mapa generado por Folium contiene la superficie interpolada, el límite provi
 - En la corrida actual de Misiones, 71 municipios quedaron clasificados en Bajo y 6 en Medio. No aparecieron municipios en Alto ni Muy Alto. Las confidencias cercanas a 1,00 reflejan decisión interna del bosque, no calibración sobre siniestros reales.
 - Los resultados demuestran que el flujo completo desde consulta de ubicaciones y clima hasta predicción y visualización es operativo.
 
-## 7.7. Limitaciones de las pruebas y validez de los resultados
+##  Limitaciones de las pruebas y validez de los resultados
 
 - Las etiquetas provienen de reglas meteorológicas definidas por el proyecto. Por lo tanto, el modelo aprende a reproducir el criterio de etiquetado y no confirma la ocurrencia real de incendios.
 - La partición fue aleatoria, no temporal. Para una evaluación futura más rigurosa conviene usar períodos históricos independientes o validación temporal.
@@ -253,9 +251,3 @@ El mapa generado por Folium contiene la superficie interpolada, el límite provi
 - No se incluyen combustible vegetal, carga de combustible, humedad acumulada a largo plazo, topografía, uso del suelo ni registros históricos confirmados de incendios.
 - Las predicciones dependen de Georef y Open-Meteo y de la disponibilidad de datos en el momento de la consulta.
 - La superficie interpolada es una representación visual entre puntos municipales y no es una predicción independiente para cada ubicación del territorio.
-
-## 7.8. Relación con otros contenidos de la cátedra
-
-- **Representación del conocimiento y reglas:** las variables meteorológicas se transforman en puntajes y luego se combinan mediante ponderaciones y restricciones por precipitación antes de generar las clases.
-- **Aprendizaje automático supervisado:** el sistema aplica partición de datos, estratificación cuando corresponde, ensamble *Random Forest*, métricas de clasificación y análisis de importancia de atributos.
-- **Ingeniería de datos e integración:** se conectan APIs externas, se normalizan datos tabulares, se almacenan resultados y se visualizan mediante mapas interactivos.
